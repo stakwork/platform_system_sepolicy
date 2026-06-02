@@ -1,0 +1,10 @@
+###
+### sphinx_app — SELinux domain for chat.sphinx.v2 (Sphinx Chat)
+###
+### Inherits all untrusted_app_all permissions.
+### Extend this file if GrapheneOS device policy introduces neverallow rules
+### that block background network access or wakelock acquisition during
+### account restore.
+###
+type sphinx_app, domain;
+typeattribute sphinx_app untrusted_app_all;

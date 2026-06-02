@@ -74,4 +74,11 @@
     <signer signature="@NFC" >
       <seinfo value="nfc" />
     </signer>
+
+    <!-- Sphinx Chat: grant sphinx seinfo for targeted background policy -->
+    <signer signature="@SPHINX_RELEASE_CERT_HEX">
+      <package name="chat.sphinx.v2">
+        <seinfo value="sphinx" />
+      </package>
+    </signer>
 </policy>

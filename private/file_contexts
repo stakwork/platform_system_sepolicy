@@ -895,6 +895,8 @@
 # Private Compute audit logs
 /data/system_ce/[0-9]+/audit_logs(/.*)?   u:object_r:pcc_auditlogs_data_file:s0
 
+/data/system_ce/[0-9]+/stadeum-voice(/.*)? u:object_r:stadeum_voice_model_file:s0
+
 #############################
 # efs files
 #

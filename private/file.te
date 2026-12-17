@@ -292,3 +292,7 @@ type uid_allowlist_policy, file_type;
 
 # /sys/module/binder/parameters/impl
 type sysfs_binder_impl, fs_type, sysfs_type;
+
+# /data/system_ce/<user>/stadeum-voice — on-demand voice models downloaded by Settings
+# and opened read-only by StadeumVoice (:session) for FD passing to :inference.
+type stadeum_voice_model_file, file_type, data_file_type, core_data_file_type, mlstrustedobject;

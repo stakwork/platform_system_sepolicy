@@ -14,3 +14,17 @@ priv_app_domain(stadeum_voice_app)
 
 # Defense-in-depth: StadeumVoice must never create network sockets.
 neverallow stadeum_voice_app self:{ tcp_socket udp_socket rawip_socket } create;
+
+# Read-only access to on-demand voice models installed by Settings (system_app).
+allow stadeum_voice_app stadeum_voice_model_file:dir r_dir_perms;
+allow stadeum_voice_app stadeum_voice_model_file:file r_file_perms;
+neverallow stadeum_voice_app stadeum_voice_model_file:file { write append create unlink rename };
+
+# Allow Settings (system_app) to download, verify, and install voice model packs.
+allow system_app stadeum_voice_model_file:dir create_dir_perms;
+allow system_app stadeum_voice_model_file:file create_file_perms;
+
+# Allow isolated :inference process to read/mmap already-open model FDs passed over Binder
+# from :session without granting directory search or direct open() on model files.
+allow isolated_app stadeum_voice_app:fd use;
+allow isolated_app stadeum_voice_model_file:file { read getattr map };
